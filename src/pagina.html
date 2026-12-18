@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 1775 — Sailing Race Planner</title><style>
+*{box-sizing:border-box}:root{--a:#34d399}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#34d39933,transparent),#070b14;color:#eef2f7}
+main{max-width:1120px;margin:auto;padding:28px 18px 48px}header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:start}
+.eyebrow{color:var(--a);font-weight:800;letter-spacing:.18em}h1{font-size:clamp(32px,6vw,58px);margin:6px 0;line-height:1.02}.sub{color:#a8b3c5;font-size:18px;max-width:640px}
+.langs{display:flex;gap:6px;background:#ffffff14;padding:6px;border-radius:999px}.langs button{border:0;border-radius:999px;padding:9px 16px;background:transparent;color:#dbe4f0;cursor:pointer;font-weight:700}.langs button.on{background:var(--a);color:#081018}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:24px}
+.card{background:linear-gradient(160deg,#ffffff17,#ffffff08);border:1px solid #ffffff22;border-radius:28px;padding:22px;backdrop-filter:blur(14px);box-shadow:0 24px 60px #0007;min-width:0}
+.hero{position:relative;overflow:hidden} .sail{height:300px;background:linear-gradient(180deg,#082f2e,#0f172a);border-radius:38px}.sail svg{width:100%;height:100%}.sail polygon{fill:rgba(52,211,153,.14);stroke:var(--a);stroke-width:4;stroke-dasharray:12 8}.sail circle{fill:#f59e0b;stroke:#fff;stroke-width:3}.sail span{position:absolute;right:24px;top:16px;font-size:34px;font-weight:900;color:var(--a)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:16px}.stat{background:#0b1220b8;border:1px solid #ffffff1c;border-radius:20px;padding:14px}.stat small{color:#94a3b8;display:block}.stat strong{font-size:26px}
+textarea{width:100%;min-height:250px;background:#050914;color:#dbeafe;border:1px solid #ffffff2a;border-radius:18px;padding:14px;font:14px ui-monospace,monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;background:var(--a);color:#081018}.btn.ghost{background:#ffffff18;color:#fff}
+pre{white-space:pre-wrap;word-break:break-word;background:#050914;border-radius:18px;padding:16px;max-height:380px;overflow:auto}
+.headline{font-size:clamp(26px,4vw,40px);font-weight:900;color:var(--a);margin:8px 0}.note,.hint{color:#a8b3c5;line-height:1.55}.pill{display:inline-block;border:1px solid #34d39988;color:var(--a);border-radius:999px;padding:5px 12px;font-size:13px}
+</style></head><body><main>
+<header><div><div class="eyebrow">ARA 1775 · sail course triangle</div><h1 data-i="title"></h1><p class="sub" data-i="subtitle"></p><span class="pill" data-i="local"></span></div>
+<nav class="langs" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></header>
+<div class="grid"><section class="card"><div class="hero sail" aria-hidden="true"><svg viewBox="0 0 400 240"><polygon points="200,25 60,205 345,205"/><circle cx="200" cy="25" r="10"/><circle cx="60" cy="205" r="10"/><circle cx="345" cy="205" r="10"/></svg><span>12 kn</span></div><div class="stats"><div class="stat"><small>Course</small><strong>triangle</strong></div><div class="stat"><small>Wind</small><strong>12 kn</strong></div><div class="stat"><small>Favoured end</small><strong>pin</strong></div></div><p class="note" data-i="note"></p></section>
+<section class="card"><p class="hint" data-i="hint"></p><label data-i="input"></label><textarea id="input">{
+ "wind_dir": 0,
+ "wind_kn": 12,
+ "line_bearing": 84,
+ "legs": [
+  {
+   "name": "beat",
+   "course": 45,
+   "distance_nm": 1.2
+  },
+  {
+   "name": "reach",
+   "course": 120,
+   "distance_nm": 0.9
+  },
+  {
+   "name": "run",
+   "course": 185,
+   "distance_nm": 1.4
+  }
+ ]
+}</textarea>
+<div class="row"><button class="btn" id="go" data-i="calculate"></button><button class="btn ghost" id="demoBtn" data-i="demo"></button></div>
+<h2 data-i="result"></h2><div class="headline" id="headline"></div><pre id="out"></pre></section></div></main>
+<script>
+const I18N={"en": {"title": "Sailing Race Planner", "subtitle": "Start-line bias, points of sail, VMG and leg times around the triangle.", "hint": "Edit the race JSON: wind direction, start-line bearing and each leg course/distance.", "note": "Speeds come from a simple polar estimate. Check the forecast, notices to competitors and local safety rules; the skipper decides on the water.", "input": "Input JSON", "calculate": "Calculate", "demo": "Load demo", "result": "Result", "local": "Local only · 127.0.0.1", "ready": "Demo loaded — press Calculate."}, "pt": {"title": "Sailing Race Planner", "subtitle": "Viés da linha de largada, rumos em relação ao vento, VMG e tempos das pernas do triângulo.", "hint": "Edite o JSON da regata: direção do vento, rumo da linha de largada e cada perna.", "note": "As velocidades vêm de uma polar simples estimada. Confira previsão, avisos aos competidores e regras locais de segurança; quem decide na água é o comandante.", "input": "JSON de entrada", "calculate": "Calcular", "demo": "Carregar demo", "result": "Resultado", "local": "Só local · 127.0.0.1", "ready": "Demo carregada — pressione Calcular."}, "es": {"title": "Sailing Race Planner", "subtitle": "Sesgo de la línea de salida, rumbos respecto al viento, VMG y tiempos de las piernas del triángulo.", "hint": "Edita el JSON de la regata: dirección del viento, rumbo de la línea de salida y cada pierna.", "note": "Las velocidades vienen de una polar simple estimada. Revisa el pronóstico, los avisos a competidores y las reglas locales de seguridad; decide el patrón en el agua.", "input": "JSON de entrada", "calculate": "Calcular", "demo": "Cargar demo", "result": "Resultado", "local": "Solo local · 127.0.0.1", "ready": "Demo cargada — pulsa Calcular."}};
+const DEMO={"wind_dir": 0, "wind_kn": 12, "line_bearing": 84, "legs": [{"name": "beat", "course": 45, "distance_nm": 1.2}, {"name": "reach", "course": 120, "distance_nm": 0.9}, {"name": "run", "course": 185, "distance_nm": 1.4}]};
+let lang=localStorage.getItem("ara1775-lang")||"en"; if(!I18N[lang])lang="en";
+function apply(){document.documentElement.lang=lang==="pt"?"pt-BR":lang;document.querySelectorAll("[data-i]").forEach(e=>e.textContent=I18N[lang][e.dataset.i]);document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("ara1775-lang",lang);apply();});
+async function run(){let body;try{body=JSON.parse(document.getElementById("input").value)}catch(e){document.getElementById("out").textContent=String(e);return}
+ const r=await fetch("/api/plan",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const j=await r.json();
+ document.getElementById("headline").textContent=j.headline||"";document.getElementById("out").textContent=JSON.stringify(j,null,2);}
+document.getElementById("go").onclick=run;
+document.getElementById("demoBtn").onclick=()=>{document.getElementById("input").value=JSON.stringify(DEMO,null,1);document.getElementById("headline").textContent=I18N[lang].ready;};
+apply();
+</script></body></html>
