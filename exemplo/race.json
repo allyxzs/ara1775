@@ -1,0 +1,22 @@
+{
+  "wind_dir": 0,
+  "wind_kn": 12,
+  "line_bearing": 84,
+  "legs": [
+    {
+      "name": "beat",
+      "course": 45,
+      "distance_nm": 1.2
+    },
+    {
+      "name": "reach",
+      "course": 120,
+      "distance_nm": 0.9
+    },
+    {
+      "name": "run",
+      "course": 185,
+      "distance_nm": 1.4
+    }
+  ]
+}
